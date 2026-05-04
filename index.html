@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ProBot & Site — разработка ботов и сайтов</title>
+    <meta name="description" content="Создание ботов для Telegram, разработка сайтов, качественная поддержка 24/7">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fc;
+            color: #1e2a3a;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f39c12;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0f2027;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #2c3e50;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f39c12;
+            color: #1e2a3a;
+            padding: 12px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e67e22;
+            transform: scale(1.02);
+        }
+
+        .advantages {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .advantage-card h3 {
+            margin-bottom: 1rem;
+            color: #2c5364;
+        }
+
+        .tabs-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #203a43;
+        }
+
+        .example-work {
+            background: #f1f5f9;
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .review {
+            font-style: italic;
+            border-left: 4px solid #f39c12;
+            padding-left: 1rem;
+            margin: 1rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            font-family: inherit;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            margin-top: 1rem;
+        }
+
+        .chat-window {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chat-messages {
+            padding: 1rem;
+            height: 200px;
+            overflow-y: auto;
+            background: #fefce8;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 16px;
+            padding: 1rem;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 0.8rem;
+            color: #4a627a;
+        }
+
+        footer {
+            background: #0f2027;
+            color: #ddd;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .social-links a:hover {
+            color: #f39c12;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo"><span>ProBot</span> & Site</div>
+        <div class="menu-toggle" id="menuToggle">☰</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" data-tab="home">Главная</a></li>
+            <li><a href="#" data-tab="services">Услуги</a></li>
+            <li><a href="#" data-tab="support">Поддержка</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="mainContent">
+    <div id="homeTab" class="tab-page active">
+        <section class="hero">
+            <h1>ProBot & Site — Ваш личный сервис</h1>
+            <p>Создаём Telegram-ботов, разрабатываем сайты и всегда на связи 24/7. Качественная поддержка — наш приоритет.</p>
+            <a href="#" class="btn" data-tab="support">Перейти в поддержку →</a>
+        </section>
+
+        <div class="advantages">
+            <div class="advantage-card">
+                <h3>⚡ Быстро</h3>
+                <p>Сроки от 2 дней. Работаем чётко без задержек.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🔧 Качественно</h3>
+                <p>Гарантия на все работы. Поддержка после сдачи.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>💬 Открытость</h3>
+                <p>Вы всегда знаете статус задачи. Прямой контакт с разработчиком.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="servicesTab" class="tab-page" style="display:none;">
+        <div class="tabs-container">
+            <h2 style="margin-bottom: 1.5rem;">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🤖 Telegram-боты</h3>
+                    <p>Автоматизация, рассылки, поддержка клиентов, онлайн-магазины в боте.</p>
+                    <div class="example-work">
+                        <strong>Примеры:</strong> Бот для записи к мастеру, бот-консультант, бот с викторинами.
+                    </div>
+                    <div class="review">
+                        «Сделали бота для моего кафе за 3 дня. Клиенты записываются автоматически!» — Алина, владелица кафе.
+                    </div>
+                    <h4>💰 Цена: от 1500 ₽</h4>
+                    <button class="btn order-bot" style="margin-top: 1rem; background:#2c3e50;">Заказать бота</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>🌐 Сайты под ключ</h3>
+                    <p>Лендинги, визитки, небольшие интернет-магазины. Адаптивный дизайн.</p>
+                    <div class="example-work">
+                        <strong>Примеры:</strong> Сайт-портфолио, карточка товара, промо-страница мероприятия.
+                    </div>
+                    <div class="review">
+                        «Сайт сделали за 5 дней. Все мои пожелания учли. Рекомендую!» — Дмитрий, фотограф.
+                    </div>
+                    <h4>💰 Цена: от 3000 ₽</h4>
+                    <button class="btn order-site" style="margin-top: 1rem; background:#2c3e50;">Заказать сайт</button>
+                </div>
+            </div>
+            <div class="contact-form" style="margin-top: 2rem;">
+                <h3>Форма для запроса на разработку</h3>
+                <form id="devRequestForm">
+                    <div class="form-group"><input type="text" placeholder="Ваше имя" required></div>
+                    <div class="form-group"><input type="email" placeholder="Email / Telegram" required></div>
+                    <div class="form-group"><textarea rows="3" placeholder="Опишите, что нужно: бот или сайт, идеи, сроки"></textarea></div>
+                    <button type="submit" class="btn">Отправить запрос</button>
+                    <p id="formMessage" style="margin-top: 12px;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="supportTab" class="tab-page" style="display:none;">
+        <div class="tabs-container">
+            <h2>Центр поддержки</h2>
+            <div style="display: grid; gap: 2rem; margin-top: 1.5rem;">
+                <div class="contact-form">
+                    <h3>✉️ Напишите нам</h3>
+                    <form id="supportForm">
+                        <div class="form-group"><input type="text" placeholder="Имя" id="supportName" required></div>
+                        <div class="form-group"><input type="text" placeholder="Контакт (Telegram или Email)" id="supportContact" required></div>
+                        <div class="form-group"><textarea rows="3" placeholder="Опишите проблему" id="supportProblem" required></textarea></div>
+                        <button type="submit" class="btn">Отправить в поддержку</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h3>💬 Чат с поддержкой (онлайн-консультант)</h3>
+                    <div class="chat-window">
+                        <div class="chat-messages" id="chatMessages">
+                            <div>🤖 Консультант: Здравствуйте! Чем могу помочь? Напишите ваш вопрос.</div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chatInput" placeholder="Напишите сообщение...">
+                            <button id="sendChatBtn" class="btn" style="padding: 10px 20px;">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>📚 База знаний (FAQ)</h3>
+                    <div class="faq-item">
+                        <div class="faq-question">❓ Сколько времени занимает создание бота? <span>+</span></div>
+                        <div class="faq-answer">Обычно от 2 до 5 дней в зависимости от сложности.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">❓ Вы помогаете с настройкой после сдачи? <span>+</span></div>
+                        <div class="faq-answer">Да, бесплатная поддержка 14 дней. Дальше — по договорённости.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">❓ Какие способы оплаты? <span>+</span></div>
+                        <div class="faq-answer">Перевод на карту (по согласованию с родителями, если вам 14 лет).</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">❓ Можете сделать сайт с админ-панелью? <span>+</span></div>
+                        <div class="faq-answer">Да, базовая админ-панель возможна, стоимость обсуждается.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>📧 Контакты: probot@myservice.com | Telegram: @probot_support</p>
+    <div class="social-links">
+        <a href="#">💬 Discord</a> |
+        <a href="#">📱 Telegram</a>
+    </div>
+    <p style="margin-top: 1rem;">© 2025 ProBot & Site — Личный сервис поддержки и разработки</p>
+</footer>
+
+<script>
+    const tabs = {
+        home: document.getElementById('homeTab'),
+        services: document.getElementById('servicesTab'),
+        support: document.getElementById('supportTab')
+    };
+
+    function showTab(tabId) {
+        for (let key in tabs) {
+            tabs[key].style.display = 'none';
+        }
+        tabs[tabId].style.display = 'block';
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if(link.getAttribute('data-tab') === tabId) {
+                link.style.color = '#f39c12';
+            } else {
+                link.style.color = 'white';
+            }
+        });
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const tabName = link.getAttribute('data-tab');
+            if(tabName) showTab(tabName);
+        });
+    });
+    document.querySelectorAll('[data-tab="support"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showTab('support');
+        });
+    });
+
+    document.querySelectorAll('.order-bot, .order-site').forEach(btn => {
+        btn.addEventListener('click', () => {
+            showTab('services');
+            document.getElementById('devRequestForm').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if(menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    const devForm = document.getElementById('devRequestForm');
+    if(devForm) {
+        devForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('formMessage');
+            msg.innerHTML = '✅ Ваш запрос отправлен! Мы свяжемся с вами в ближайшее время.';
+            msg.style.color = '#27ae60';
+            devForm.reset();
+            setTimeout(() => { msg.innerHTML = ''; }, 4000);
+        });
+    }
+
+    const supportForm = document.getElementById('supportForm');
+    if(supportForm) {
+        supportForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Ваше обращение получено! Ответ придет на указанный контакт.');
+            supportForm.reset();
+        });
+    }
+
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendChatBtn');
+    const chatMessages = document.getElementById('chatMessages');
+
+    function addBotMessage(text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.innerHTML = `🤖 Консультант: ${text}`;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addUserMessage(text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.innerHTML = `👤 Вы: ${text}`;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    if(sendBtn && chatInput) {
+        sendBtn.addEventListener('click', () => {
+            const message = chatInput.value.trim();
+            if(message === '') return;
+            addUserMessage(message);
+            chatInput.value = '';
+            setTimeout(() => {
+                if(message.toLowerCase().includes('цена') || message.toLowerCase().includes('сколько стоит')) {
+                    addBotMessage('Стоимость ботов от 1500₽, сайтов от 3000₽. Точную цену скажу после ТЗ.');
+                } else if(message.toLowerCase().includes('срок') || message.toLowerCase().includes('дней')) {
+                    addBotMessage('Обычно разработка занимает 2–5 дней. Срочные заказы обсуждаем отдельно.');
+                } else {
+                    addBotMessage('Спасибо за вопрос! Напишите подробнее на почту или в форму — я помогу.');
+                }
+            }, 700);
+        });
+    }
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const questionDiv = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        questionDiv.addEventListener('click', () => {
+            if(answer.style.display === 'block') {
+                answer.style.display = 'none';
+            } else {
+                answer.style.display = 'block';
+            }
+        });
+    });
+
+    showTab('home');
+</script>
+</body>
+</html>
